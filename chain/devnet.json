@@ -1,0 +1,13 @@
+{
+  "name": "Truce Devnet",
+  "chainId": 77701,
+  "nativeCurrency": {
+    "name": "Truce",
+    "symbol": "TRUCE",
+    "decimals": 18
+  },
+  "rpcUrl": "http://127.0.0.1:8545",
+  "genesis": "./genesis.json",
+  "blockTimeSeconds": 2,
+  "notes": "Native gas token is TRUCE. The protocol ERC-20 is deployed after genesis by contracts/script/DeployLocal.s.sol. Founder wallet 0xeC51eEd323B0424505201Fb8Ac35dD9294E586F6 is prefunded for local gas only; the 150,000,000 TRUCE founder allocation lives in FounderTimeLock, not in this genesis balance."
+}

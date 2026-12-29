@@ -1,0 +1,17 @@
+# Foundry
+contracts/cache/
+contracts/out/
+contracts/broadcast/
+contracts/lib/openzeppelin-contracts/lib/
+contracts/lib/openzeppelin-contracts/cache/
+contracts/lib/openzeppelin-contracts/out/
+
+# Next
+web/node_modules/
+web/.next/
+web/out/
+
+# env
+.env
+.env.*
+!.env.example
