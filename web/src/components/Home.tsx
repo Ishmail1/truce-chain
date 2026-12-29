@@ -312,7 +312,7 @@ function Vault({ contracts }: { contracts: Contracts }) {
 
         <div className="grid-2" style={{ marginTop: 24 }}>
           <div className="card">
-            <table>
+            <table className="figures">
               <thead>
                 <tr>
                   <th>Bucket</th>
@@ -534,7 +534,7 @@ function Launchpad() {
                 </tr>
                 <tr>
                   <td>PvP penalties in this fee</td>
-                  <td>0 — those route only to stakers and liquidity</td>
+                  <td>0, routed only to stakers and liquidity</td>
                 </tr>
               </tbody>
             </table>
