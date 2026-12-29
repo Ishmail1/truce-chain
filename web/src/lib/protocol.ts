@@ -1,5 +1,7 @@
 export const FOUNDER = "0xeC51eEd323B0424505201Fb8Ac35dD9294E586F6";
 export const DISCORD_URL = "https://discord.gg/JRpGhKEEu2";
+export const SITE_URL = "https://truce.live";
+export const SITE_HOST = "truce.live";
 export const CHAIN_ID = 77701;
 export const LAUNCH_FEE_BPS = 150;
 export const LAUNCH_FEE_CAP_BPS = 200;

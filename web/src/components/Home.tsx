@@ -8,6 +8,8 @@ import {
   CHAIN_ID,
   DISCORD_URL,
   FOUNDER,
+  SITE_HOST,
+  SITE_URL,
   LAUNCH_FEE_BPS,
   LAUNCH_FEE_CAP_BPS,
   feeBpsForHours,
@@ -48,6 +50,7 @@ export function Home({ contracts }: { contracts: Contracts }) {
             <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
               Discord
             </a>
+            <a href={SITE_URL}>{SITE_HOST}</a>
           </nav>
         </div>
       </header>
@@ -57,7 +60,10 @@ export function Home({ contracts }: { contracts: Contracts }) {
           <div className="hero-logo">
             <LogoMark size={72} />
           </div>
-          <p className="kicker">Truce Chain · ID {CHAIN_ID}</p>
+          <p className="kicker">
+            Truce Chain · ID {CHAIN_ID} ·{" "}
+            <a href={SITE_URL}>{SITE_HOST}</a>
+          </p>
           <h1>End the PvP Trench.</h1>
           <p className="lede">
             Pump.fun culture pays snipers, rugs, and the first wallet out. Truce taxes the early dump,
@@ -90,7 +96,8 @@ export function Home({ contracts }: { contracts: Contracts }) {
         <div className="wrap">
           <Logo compact />
           <p>
-            Protocol demo for Truce ($TRUCE). Not an offer to sell tokens. Founder vault beneficiary{" "}
+            Protocol demo for Truce ($TRUCE). Not an offer to sell tokens. Official site{" "}
+            <a href={SITE_URL}>{SITE_URL}</a>. Founder vault beneficiary{" "}
             <span className="mono">{FOUNDER}</span>.
           </p>
           <p>
@@ -600,13 +607,17 @@ function Litepaper() {
           </p>
           <h3>Community</h3>
           <p className="muted">
-            The official Truce Discord is live. X / Twitter stays open for launch. Docs are on this
-            page.
+            The official site is{" "}
+            <a href={SITE_URL}>{SITE_URL}</a>. The official Truce Discord is live. X / Twitter stays
+            open for launch. Docs are on this page.
           </p>
           <p style={{ marginTop: 14 }}>
             <a className="btn" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
               Open Discord
             </a>
+          </p>
+          <p className="mono" style={{ marginTop: 12 }}>
+            <a href={SITE_URL}>{SITE_URL}</a>
           </p>
           <p className="mono" style={{ marginTop: 12 }}>
             <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">

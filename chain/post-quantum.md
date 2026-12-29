@@ -2,6 +2,8 @@
 
 Chain ID: `77701`
 
+Public site: https://truce.live
+
 ## Live today
 
 `QuantumGuard.sol` is a hash-based secondary guard. Wallets and `FounderTimeLock` can bind a Winternitz-style one-time commitment:

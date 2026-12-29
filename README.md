@@ -4,6 +4,8 @@ Anti-PvP EVM protocol and public site. Fixed supply of 1,000,000,000 TRUCE. Earl
 
 Founder allocation: 150,000,000 TRUCE locked to `0xeC51eEd323B0424505201Fb8Ac35dD9294E586F6` with a 180-day cliff and 730-day linear vest. No private keys are stored in this repository.
 
+Official site: https://truce.live
+
 Official Discord: https://discord.gg/JRpGhKEEu2
 
 ## Contracts
@@ -30,11 +32,26 @@ forge script script/DeployBaseSepolia.s.sol --rpc-url base_sepolia --broadcast
 
 ## Web
 
+The public site is https://truce.live.
+
 ```bash
 cd web
 npm install
 npm run dev
 ```
+
+Static export for GitHub Pages:
+
+```bash
+cd web
+npm run build
+```
+
+The export lands in `web/out` and includes `CNAME` set to `truce.live`. On push to `main`, `.github/workflows/deploy-pages.yml` builds that export and deploys it to GitHub Pages. In the repository settings, set Pages to GitHub Actions and save the custom domain `truce.live`. GitHub Actions publishing reads that setting; the `CNAME` file is kept in the export as well. At Dynadot, point the apex `truce.live` at GitHub Pages:
+
+- `A` records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+- `AAAA` records: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+- `www` `CNAME`: `ishmail1.github.io`
 
 ## Tokenomics
 

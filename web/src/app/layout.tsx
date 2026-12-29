@@ -18,6 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://truce.live"),
   title: "Truce ($TRUCE) — End the PvP Trench",
   description:
     "An anti-PvP crypto chain and fair-launch protocol. Batch clearing, immutable founder vesting, and early-dump penalties that fund long-term holders.",
@@ -32,6 +33,8 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <meta property="og:title" content="Truce" />
+        <meta property="og:url" content="https://truce.live" />
+        <link rel="canonical" href="https://truce.live" />
         <meta property="og:image" content="/og.jpg" />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />

@@ -3,6 +3,7 @@
 - Chain ID: `77701`
 - Native token: `TRUCE` (18 decimals)
 - Genesis: `genesis.json`
+- Public site: https://truce.live
 
 ## Local devnet
 
