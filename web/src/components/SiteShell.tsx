@@ -8,6 +8,7 @@ const NAV = [
   { href: "/#simulator", label: "Simulator" },
   { href: "/#vault", label: "Vault" },
   { href: "/launchpad/", label: "Launchpad" },
+  { href: "/app/", label: "Launch app" },
   { href: "/#quantum", label: "Quantum" },
   { href: "/#sentinel", label: "Sentinel" },
   { href: "/roadmap/", label: "Roadmap" },
