@@ -1,0 +1,64 @@
+import Link from "next/link";
+import { Logo } from "@/components/Logo";
+import { DISCORD_URL, FOUNDER, SITE_HOST, SITE_URL } from "@/lib/protocol";
+
+const NAV = [
+  { href: "/#manifesto", label: "Manifesto" },
+  { href: "/#simulator", label: "Simulator" },
+  { href: "/#vault", label: "Vault" },
+  { href: "/launchpad/", label: "Launchpad" },
+  { href: "/#quantum", label: "Quantum" },
+  { href: "/#sentinel", label: "Sentinel" },
+  { href: "/roadmap/", label: "Roadmap" },
+  { href: "/faq/", label: "FAQ" },
+  { href: "/#litepaper", label: "Litepaper" },
+];
+
+export function SiteShell({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <header className="nav">
+        <div className="wrap nav-inner">
+          <Link href="/" aria-label="Truce home">
+            <Logo compact />
+          </Link>
+          <nav className="nav-links">
+            {NAV.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+            <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
+              Discord
+            </a>
+            <a href={SITE_URL}>{SITE_HOST}</a>
+          </nav>
+        </div>
+      </header>
+      {children}
+      <footer className="footer">
+        <div className="wrap">
+          <Logo compact />
+          <p>
+            Protocol demo for Truce ($TRUCE). Not an offer to sell tokens. Not financial advice.
+            Official site <a href={SITE_URL}>{SITE_URL}</a>. Founder vault beneficiary{" "}
+            <span className="mono">{FOUNDER}</span>.
+          </p>
+          <p className="footer-links">
+            <a href="/launchpad/">Launchpad demo</a>
+            <a href="/roadmap/">Roadmap</a>
+            <a href="/faq/">FAQ</a>
+            <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
+              Discord
+            </a>
+          </p>
+          <p>
+            <a className="btn" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
+              Join the official Discord
+            </a>
+          </p>
+        </div>
+      </footer>
+    </>
+  );
+}

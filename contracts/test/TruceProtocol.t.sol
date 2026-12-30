@@ -39,7 +39,7 @@ contract TruceProtocolTest is Test {
         vm.warp(1_800_000_000);
 
         token = new TruceToken();
-        founderLock = new FounderTimeLock(address(token));
+        founderLock = new FounderTimeLock(address(token), FOUNDER);
         staking = new ConvictionStaking(address(token));
         pol = new ProtocolOwnedLiquidity(address(token));
         treasury = new ProtocolTreasury(FOUNDER);
@@ -281,6 +281,24 @@ contract TruceProtocolTest is Test {
         assertFalse(ok2);
         (bool ok3,) = address(founderLock).call(abi.encodeWithSignature("owner()"));
         assertFalse(ok3);
+    }
+
+    function test_FounderBeneficiaryIsFixedAtConstruction() public {
+        TruceToken fresh = new TruceToken();
+        vm.expectRevert(FounderTimeLock.ZeroAddress.selector);
+        new FounderTimeLock(address(fresh), address(0));
+
+        FounderTimeLock custom = new FounderTimeLock(address(fresh), alice);
+        assertEq(custom.beneficiary(), alice);
+        assertEq(custom.BENEFICIARY(), alice);
+
+        fresh.transfer(address(custom), 150_000_000 ether);
+        vm.warp(custom.cliffEnd() + 365 days);
+        custom.release();
+        uint256 expected = (150_000_000 ether * 365 days) / 730 days;
+        assertEq(fresh.balanceOf(alice), expected);
+        assertEq(fresh.balanceOf(FOUNDER), 0);
+        assertEq(fresh.balanceOf(bob), 0);
     }
 
     // ---------------------------------------------------------------- staking

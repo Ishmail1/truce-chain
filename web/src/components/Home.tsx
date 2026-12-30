@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Logo, LogoMark } from "@/components/Logo";
+import { LogoMark } from "@/components/Logo";
 import { QuantumPanel, SentinelPanel } from "@/components/GuardPanels";
+import { SiteShell } from "@/components/SiteShell";
 import {
   ALLOCATIONS,
   CHAIN_ID,
@@ -33,28 +34,7 @@ const CONTRACT_TABS = [
 
 export function Home({ contracts }: { contracts: Contracts }) {
   return (
-    <>
-      <header className="nav">
-        <div className="wrap nav-inner">
-          <a href="#top" aria-label="Truce home">
-            <Logo compact />
-          </a>
-          <nav className="nav-links">
-            <a href="#manifesto">Manifesto</a>
-            <a href="#simulator">Simulator</a>
-            <a href="#vault">Vault</a>
-            <a href="#launchpad">Launchpad</a>
-            <a href="#quantum">Quantum</a>
-            <a href="#sentinel">Sentinel</a>
-            <a href="#litepaper">Litepaper</a>
-            <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
-              Discord
-            </a>
-            <a href={SITE_URL}>{SITE_HOST}</a>
-          </nav>
-        </div>
-      </header>
-
+    <SiteShell>
       <main id="top">
         <section className="wrap hero">
           <div className="hero-logo">
@@ -74,7 +54,7 @@ export function Home({ contracts }: { contracts: Contracts }) {
             <a className="btn" href="#simulator">
               Run the anti-PvP simulator
             </a>
-            <a className="btn secondary" href="#launchpad">
+            <a className="btn secondary" href="/launchpad/">
               Preview a fair launch
             </a>
             <a className="btn secondary" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
@@ -91,23 +71,7 @@ export function Home({ contracts }: { contracts: Contracts }) {
         <SentinelPanel />
         <Litepaper />
       </main>
-
-      <footer className="footer">
-        <div className="wrap">
-          <Logo compact />
-          <p>
-            Protocol demo for Truce ($TRUCE). Not an offer to sell tokens. Official site{" "}
-            <a href={SITE_URL}>{SITE_URL}</a>. Founder vault beneficiary{" "}
-            <span className="mono">{FOUNDER}</span>.
-          </p>
-          <p>
-            <a className="btn" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
-              Join the official Discord
-            </a>
-          </p>
-        </div>
-      </footer>
-    </>
+    </SiteShell>
   );
 }
 

@@ -33,8 +33,6 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <meta property="og:title" content="Truce" />
-        <meta property="og:url" content="https://truce.live" />
-        <link rel="canonical" href="https://truce.live" />
         <meta property="og:image" content="/og.jpg" />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />

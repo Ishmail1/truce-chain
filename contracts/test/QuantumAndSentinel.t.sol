@@ -85,7 +85,7 @@ contract QuantumAndSentinelTest is Test {
 
     function test_FounderLockBindsGuardAndReleasesOnlyToBeneficiary() public {
         TruceToken token = new TruceToken();
-        FounderTimeLock lock = new FounderTimeLock(address(token));
+        FounderTimeLock lock = new FounderTimeLock(address(token), FOUNDER);
         token.transfer(address(lock), 150_000_000 ether);
 
         vm.prank(address(0xBEEF));
@@ -243,7 +243,7 @@ contract QuantumAndSentinelTest is Test {
 
     function test_FlaggedSellerPaysHigherPvpFeeWithinCap() public {
         TruceToken token = new TruceToken();
-        FounderTimeLock founderLock = new FounderTimeLock(address(token));
+        FounderTimeLock founderLock = new FounderTimeLock(address(token), FOUNDER);
         ConvictionStaking staking = new ConvictionStaking(address(token));
         ProtocolOwnedLiquidity pol = new ProtocolOwnedLiquidity(address(token));
         AntiPvPController controller =

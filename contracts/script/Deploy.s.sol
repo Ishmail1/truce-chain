@@ -13,35 +13,42 @@ import {LaunchLpLocker} from "../src/LaunchLpLocker.sol";
 import {QuantumGuard} from "../src/QuantumGuard.sol";
 import {AISentinelRegistry} from "../src/AISentinelRegistry.sol";
 
-/// @notice Shared deployment used by local devnet and public EVM testnets.
+/// @notice Deploys the full Truce suite and wires one-shot permissions.
+///         PRIVATE_KEY is read from the environment and is never stored in the repository.
+///         FOUNDER_ADDRESS defaults to the official founder wallet.
+///         RPC_URL is supplied to forge with --rpc-url. Base Sepolia is the default public target.
 contract Deploy is Script {
-    address public constant FOUNDER = 0xeC51eEd323B0424505201Fb8Ac35dD9294E586F6;
+    address public constant DEFAULT_FOUNDER = 0xeC51eEd323B0424505201Fb8Ac35dD9294E586F6;
+
+    error MissingPrivateKey();
+    error ZeroFounder();
 
     function run() external {
         uint256 deployerKey = vm.envOr("PRIVATE_KEY", uint256(0));
-        address community = vm.envOr("COMMUNITY_POOL", FOUNDER);
-        address liquidity = vm.envOr("LIQUIDITY_VAULT", FOUNDER);
-        address publicGoods = vm.envOr("PUBLIC_GOODS", FOUNDER);
+        if (deployerKey == 0) revert MissingPrivateKey();
 
-        if (deployerKey == 0) {
-            vm.startBroadcast();
-        } else {
-            vm.startBroadcast(deployerKey);
-        }
+        address founder = vm.envOr("FOUNDER_ADDRESS", DEFAULT_FOUNDER);
+        if (founder == address(0)) revert ZeroFounder();
+
+        address community = vm.envOr("COMMUNITY_POOL", founder);
+        address liquidity = vm.envOr("LIQUIDITY_VAULT", founder);
+        address publicGoods = vm.envOr("PUBLIC_GOODS", founder);
+
+        vm.startBroadcast(deployerKey);
+        address deployer = vm.addr(deployerKey);
 
         TruceToken token = new TruceToken();
-        FounderTimeLock founderLock = new FounderTimeLock(address(token));
+        FounderTimeLock founderLock = new FounderTimeLock(address(token), founder);
         ConvictionStaking staking = new ConvictionStaking(address(token));
         ProtocolOwnedLiquidity pol = new ProtocolOwnedLiquidity(address(token));
-        ProtocolTreasury treasury = new ProtocolTreasury(FOUNDER);
+        ProtocolTreasury treasury = new ProtocolTreasury(founder);
         AntiPvPController controller =
-            new AntiPvPController(address(token), address(staking), address(pol), msg.sender);
+            new AntiPvPController(address(token), address(staking), address(pol), deployer);
         staking.bindNotifier(address(controller));
         LaunchLpLocker lpLocker = new LaunchLpLocker();
         QuantumGuard quantumGuard = new QuantumGuard();
-        // The broadcasting deployer is the initial attestor so the script can bind the factory.
-        // Production operators can deploy a fresh registry with the founder wallet as attestor.
-        AISentinelRegistry sentinel = new AISentinelRegistry(msg.sender);
+        // The broadcasting deployer is the initial attestor so this script can bind the factory.
+        AISentinelRegistry sentinel = new AISentinelRegistry(deployer);
         FairLaunchFactory factory = new FairLaunchFactory(address(treasury), address(lpLocker), address(sentinel));
         sentinel.bindFactory(address(factory));
         controller.setSentinel(address(sentinel));
@@ -70,7 +77,7 @@ contract Deploy is Script {
         console2.log("FairLaunchFactory", address(factory));
         console2.log("QuantumGuard", address(quantumGuard));
         console2.log("AISentinelRegistry", address(sentinel));
-        console2.log("Founder", FOUNDER);
+        console2.log("Founder", founder);
         console2.log("Launch fee bps", factory.DEFAULT_PROTOCOL_FEE_BPS());
 
         vm.stopBroadcast();

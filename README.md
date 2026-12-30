@@ -15,20 +15,7 @@ cd contracts
 forge test
 ```
 
-Local deploy (chain id 77701):
-
-```bash
-anvil --chain-id 77701
-forge script script/DeployLocal.s.sol --rpc-url http://127.0.0.1:8545 --broadcast
-```
-
-Base Sepolia:
-
-```bash
-forge script script/DeployBaseSepolia.s.sol --rpc-url base_sepolia --broadcast
-```
-
-`PRIVATE_KEY` and `BASE_SEPOLIA_RPC_URL` come from the operator environment.
+Deploy commands for Base Sepolia and local Anvil are in `DEPLOY.md`. `PRIVATE_KEY` comes from the operator environment and is never stored in this repository. `FOUNDER_ADDRESS` defaults to `0xeC51eEd323B0424505201Fb8Ac35dD9294E586F6`.
 
 ## Web
 

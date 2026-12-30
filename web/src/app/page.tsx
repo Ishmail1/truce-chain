@@ -1,6 +1,12 @@
 import { readFileSync } from "fs";
 import { join } from "path";
+import type { Metadata } from "next";
 import { Home } from "@/components/Home";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://truce.live/" },
+  openGraph: { url: "https://truce.live/" },
+};
 
 const FILES = [
   "TruceToken.sol",

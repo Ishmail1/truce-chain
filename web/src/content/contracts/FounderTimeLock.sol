@@ -6,16 +6,16 @@ import {ITruceToken} from "./interfaces/ITruceToken.sol";
 import {QuantumGuard} from "./QuantumGuard.sol";
 
 /// @title FounderTimeLock
-/// @notice Immutable vesting vault locked to the founder wallet.
+/// @notice Immutable vesting vault locked to one beneficiary wallet.
 ///         150,000,000 TRUCE. 180-day cliff, then 730-day linear vesting.
-///         No early withdraw and no admin override.
+///         No early withdraw and no admin override. The beneficiary is fixed at construction.
 contract FounderTimeLock {
-    address public constant BENEFICIARY = 0xeC51eEd323B0424505201Fb8Ac35dD9294E586F6;
     uint256 public constant ALLOCATION = 150_000_000 ether;
     uint256 public constant CLIFF_DURATION = 180 days;
     uint256 public constant VESTING_DURATION = 730 days;
 
     IERC20 public immutable token;
+    address public immutable BENEFICIARY;
     uint256 public immutable start;
     uint256 public immutable acquisitionTime;
 
@@ -33,14 +33,15 @@ contract FounderTimeLock {
     event Released(address indexed beneficiary, uint256 amount);
     event QuantumGuardBound(address indexed guard);
 
-    constructor(address token_) {
-        if (token_ == address(0)) revert ZeroAddress();
+    constructor(address token_, address beneficiary_) {
+        if (token_ == address(0) || beneficiary_ == address(0)) revert ZeroAddress();
         token = IERC20(token_);
+        BENEFICIARY = beneficiary_;
         start = block.timestamp;
         acquisitionTime = block.timestamp;
     }
 
-    function beneficiary() external pure returns (address) {
+    function beneficiary() external view returns (address) {
         return BENEFICIARY;
     }
 

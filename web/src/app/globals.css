@@ -351,6 +351,59 @@ pre {
   padding-top: 8px;
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
+.page-main {
+  padding: 48px 0 24px;
+}
+
+.demo-banner {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  border-radius: 14px;
+  background: rgba(59, 130, 246, 0.1);
+  color: #dbeafe;
+}
+
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.demo-actions input,
+.card input[type="number"],
+.card select {
+  width: min(100%, 220px);
+  border-radius: 12px;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  background: #0b0d16;
+  color: white;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.phase-list,
+.faq-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  gap: 14px;
+}
+
+.phase-list h2,
+.faq-list h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
 @media (max-width: 820px) {
   .grid-2,
   .grid-3 {
