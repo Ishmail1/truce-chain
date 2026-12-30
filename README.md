@@ -2,11 +2,13 @@
 
 **End the PvP Trench.** Fair launches where everyone in a batch pays one price.
 
-![Status](https://img.shields.io/badge/status-pre--launch-8B5CF6) [![Tests](https://github.com/Ishmail1/truce-chain/actions/workflows/test.yml/badge.svg)](https://github.com/Ishmail1/truce-chain/actions/workflows/test.yml) ![Audit](https://img.shields.io/badge/audit-not%20yet%20audited-9098B0) [![License: MIT](https://img.shields.io/badge/license-MIT-8B5CF6)](LICENSE) [![Discord](https://img.shields.io/badge/Discord-join-8B5CF6)](https://discord.gg/JRpGhKEEu2)
+![Status](https://img.shields.io/badge/status-pre--launch-8B5CF6) ![Testnet](https://img.shields.io/badge/Base%20Sepolia-testnet-8B5CF6) [![Tests](https://github.com/Ishmail1/truce-chain/actions/workflows/test.yml/badge.svg)](https://github.com/Ishmail1/truce-chain/actions/workflows/test.yml) ![Audit](https://img.shields.io/badge/audit-not%20yet%20audited-9098B0) [![License: MIT](https://img.shields.io/badge/license-MIT-8B5CF6)](LICENSE) [![Discord](https://img.shields.io/badge/Discord-join-8B5CF6)](https://discord.gg/JRpGhKEEu2)
 
 > Pre-launch. No token is live or for sale. Not financial advice.
+>
+> Live on Base Sepolia testnet only. Not mainnet. Not audited. Token [`0x6CAD9864d25DA072729f5d7AEab67a6A5BFD4Dd3`](https://base-sepolia.blockscout.com/address/0x6CAD9864d25DA072729f5d7AEab67a6A5BFD4Dd3).
 
-[Website](https://truce.live) · [Deploy guide](DEPLOY.md) · [Mainnet checklist](MAINNET_CHECKLIST.md) · [Post-quantum roadmap](chain/post-quantum.md)
+[Website](https://truce.live) · [Deploy guide](DEPLOY.md) · [Testnet deployments](DEPLOYMENTS.md) · [Mainnet checklist](MAINNET_CHECKLIST.md) · [Post-quantum roadmap](chain/post-quantum.md)
 
 Anti-PvP EVM protocol and public site. Fixed supply of 1,000,000,000 TRUCE. Early dumps into AMM pools pay a decaying exit fee that goes only to conviction stakers and protocol-owned liquidity. Fair launches clear at one price and pay a transparent 1.5% protocol fee, capped at 2%. Settlement seeds a volatile pool and locks the LP tokens. The first DEX target is Aerodrome classic on Base.
 
@@ -23,7 +25,7 @@ cd contracts
 forge test
 ```
 
-Deploy commands for Base Sepolia and local Anvil are in `DEPLOY.md`. `PRIVATE_KEY` comes from the operator environment and is never stored in this repository. `FOUNDER_ADDRESS` defaults to `0xeC51eEd323B0424505201Fb8Ac35dD9294E586F6`.
+Deploy commands for Base Sepolia and local Anvil are in `DEPLOY.md`. Verified Base Sepolia addresses are in `DEPLOYMENTS.md`. `PRIVATE_KEY` comes from the operator environment and is never stored in this repository. `FOUNDER_ADDRESS` defaults to `0xeC51eEd323B0424505201Fb8Ac35dD9294E586F6`.
 
 ## Web
 

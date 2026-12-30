@@ -15,17 +15,16 @@ This file records what the repository currently does and what still has to happe
 - First DEX target is Aerodrome classic on Base. Uniswap v3 is not used because it is incompatible with the fee-on-transfer exit penalty.
 - Adapter exemptions keep liquidity adds and removes from paying the sell penalty. Wallet sells into the registered pool still pay.
 - Base mainnet fork tests against live Aerodrome contracts, plus local mock-pool tests.
-- `script/DeployTestnet.s.sol` for Base Sepolia (chain id 84532). The script reads `PRIVATE_KEY` from the environment. This repository has not broadcast a deployment.
+- `script/DeployTestnet.s.sol` for Base Sepolia (chain id 84532). The script reads `PRIVATE_KEY` from the environment.
+- Base Sepolia testnet deploy from commit `d673015`. All 11 suite contracts are verified on Blockscout. See `DEPLOYMENTS.md`.
+- Testnet launch run: graduate, setAmm, openTrading, seal, test buy, and test sell. The sell about 2 seconds after the buy paid the 25% penalty, 250 of 1,000 TRUCE, split 175 / 75.
 - Public site at https://truce.live. GitHub Actions builds the static export on push to `main`.
 - Foundry CI: 48 tests passing locally, including 4 Base fork tests.
 
-## Left before testnet deploy
+## Left on testnet
 
-- Operator funds a Base Sepolia deployer wallet. Do not commit the key.
-- Broadcast `DeployTestnet.s.sol` and publish the resulting addresses.
-- On testnet, seed a TRUCE mock pool, register it as an AMM, then `openTrading()` and `seal()`.
-- Exercise a fair-launch graduation on testnet and confirm LP tokens sit in the locker.
-- Confirm Basescan verification for the deployed contracts.
+- Run a `FairLaunchFactory` auction on Base Sepolia. That run needs more test ETH.
+- Confirm the fair-launch graduation locks LP tokens from that auction.
 
 ## Left before mainnet
 

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is Truce?",
-    a: "Truce ($TRUCE) is an anti-PvP launch protocol. Fair launches clear at one price, graduation seeds a pool and locks LP tokens, and early sells into a registered pool pay a decaying penalty. The project is pre-launch. No token is live or for sale.",
+    a: "Truce ($TRUCE) is an anti-PvP launch protocol. Fair launches clear at one price, graduation seeds a pool and locks LP tokens, and early sells into a registered pool pay a decaying penalty. The project is pre-launch. A Base Sepolia testnet deployment is live. That is not mainnet. No token is for sale.",
   },
   {
     q: "How does the penalty work?",

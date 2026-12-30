@@ -21,8 +21,8 @@ const PHASES = [
   },
   {
     name: "Testnet",
-    status: "Next",
-    body: "Deploy the contract suite to Base Sepolia with script/DeployTestnet.s.sol. Trading stays closed until the operator opens it. No testnet deployment has been broadcast from this repository yet.",
+    status: "Live on Base Sepolia",
+    body: "The suite is deployed and verified on Base Sepolia, chain 84532. A test launch seeded a mock pool, locked LP for 365 days, and a sell about 2 seconds after buying paid the 25% penalty. This is TESTNET, not mainnet, and not audited. A FairLaunchFactory auction has not been run on testnet yet.",
   },
   {
     name: "Audit",

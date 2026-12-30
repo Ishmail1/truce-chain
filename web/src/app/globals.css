@@ -438,4 +438,8 @@ pre {
   td {
     padding: 8px 4px;
   }
+
+  #testnet .mono {
+    word-break: break-all;
+  }
 }

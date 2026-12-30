@@ -11,8 +11,12 @@ import {
   FOUNDER,
   SITE_HOST,
   SITE_URL,
+  TESTNET,
+  TESTNET_CHAIN_ID,
   LAUNCH_FEE_BPS,
   LAUNCH_FEE_CAP_BPS,
+  blockscoutAddress,
+  blockscoutTx,
   feeBpsForHours,
   formatPct,
   formatTruce,
@@ -63,6 +67,7 @@ export function Home({ contracts }: { contracts: Contracts }) {
           </div>
         </section>
 
+        <TestnetStatus />
         <Manifesto />
         <Simulator />
         <Vault contracts={contracts} />
@@ -72,6 +77,70 @@ export function Home({ contracts }: { contracts: Contracts }) {
         <Litepaper />
       </main>
     </SiteShell>
+  );
+}
+
+function TestnetStatus() {
+  const rows = [
+    ["TruceToken", TESTNET.token],
+    ["AntiPvPController", TESTNET.controller],
+    ["LaunchLpLocker", TESTNET.locker],
+    ["FounderTimeLock", TESTNET.founderLock],
+    ["ConvictionStaking", TESTNET.staking],
+    ["FairLaunchFactory", TESTNET.factory],
+    ["Mock pool", TESTNET.pool],
+  ] as const;
+
+  return (
+    <section className="section" id="testnet">
+      <div className="wrap">
+        <p className="kicker">TESTNET · Base Sepolia · chain {TESTNET_CHAIN_ID}</p>
+        <h2>Live on Base Sepolia testnet.</h2>
+        <p className="lede">
+          This is TESTNET, not mainnet, and not audited. No token is for sale. Not financial advice.
+          The verified testnet token is{" "}
+          <a className="mono" href={blockscoutAddress(TESTNET.token)} target="_blank" rel="noopener noreferrer">
+            {TESTNET.token}
+          </a>
+          .
+        </p>
+        <div className="card" style={{ marginTop: 20 }}>
+          <table>
+            <tbody>
+              {rows.map(([label, address]) => (
+                <tr key={address}>
+                  <td>{label}</td>
+                  <td>
+                    <a className="mono" href={blockscoutAddress(address)} target="_blank" rel="noopener noreferrer">
+                      {address}
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="card" style={{ marginTop: 16 }}>
+          <h3>Testnet penalty demo</h3>
+          <p className="muted">
+            A test buy of 1,000 TRUCE charged no exit fee. A sell about 2 seconds later paid the 25%
+            penalty: 250 TRUCE, split 175 to conviction staking and 75 to protocol-owned liquidity.
+          </p>
+          <p className="muted">
+            Buy{" "}
+            <a href={blockscoutTx(TESTNET.buyTx)} target="_blank" rel="noopener noreferrer">
+              transaction
+            </a>
+            {" · "}
+            Sell{" "}
+            <a href={blockscoutTx(TESTNET.sellTx)} target="_blank" rel="noopener noreferrer">
+              transaction
+            </a>
+            . Full addresses and launch transactions are in the repository `DEPLOYMENTS.md`.
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }
 

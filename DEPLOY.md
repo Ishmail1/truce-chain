@@ -49,7 +49,7 @@ forge script script/DeployTestnet.s.sol --rpc-url https://sepolia.base.org
 
 `DeployBaseSepolia.s.sol` still runs the shared `Deploy` script. Prefer `DeployTestnet.s.sol` so a mainnet RPC cannot be used by accident.
 
-This repository does not broadcast a testnet deployment for you.
+The live Base Sepolia deployment, verified addresses, and test-launch transactions are in [`DEPLOYMENTS.md`](DEPLOYMENTS.md).
 
 ## After deploy
 

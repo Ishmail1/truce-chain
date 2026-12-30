@@ -3,6 +3,7 @@ import { Logo } from "@/components/Logo";
 import { DISCORD_URL, FOUNDER, SITE_HOST, SITE_URL } from "@/lib/protocol";
 
 const NAV = [
+  { href: "/#testnet", label: "Testnet" },
   { href: "/#manifesto", label: "Manifesto" },
   { href: "/#simulator", label: "Simulator" },
   { href: "/#vault", label: "Vault" },
@@ -40,7 +41,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <div className="wrap">
           <Logo compact />
           <p>
-            Pre-launch protocol demo for Truce ($TRUCE). No token is live or for sale. Not financial advice.
+            Pre-launch protocol demo for Truce ($TRUCE). Base Sepolia testnet only. Not mainnet. Not audited. No token is for sale. Not financial advice.
             Official site <a href={SITE_URL}>{SITE_URL}</a>. Founder vault beneficiary{" "}
             <span className="mono">{FOUNDER}</span>.
           </p>
