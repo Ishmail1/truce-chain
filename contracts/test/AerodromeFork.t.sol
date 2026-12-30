@@ -13,9 +13,15 @@ import {AerodromeClassicAdapter} from "../src/AerodromeClassicAdapter.sol";
 import {IAerodromeFactory, IAerodromePool, IAerodromeRouter} from "../src/interfaces/IAerodrome.sol";
 
 /// @notice Base mainnet fork against live Aerodrome classic contracts.
-///         Skips when the public RPC is unreachable so unit tests still pass offline.
+///         Pins a historical block and skips when the public RPC cannot serve that state.
 contract AerodromeForkTest is Test {
     address constant FOUNDER = 0xeC51eEd323B0424505201Fb8Ac35dD9294E586F6;
+    address constant AERO_ROUTER = 0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43;
+    address constant AERO_FACTORY = 0x420DD381b31aEf6683db6B902084cB0FFECe40Da;
+    address constant BASE_WETH = 0x4200000000000000000000000000000000000006;
+    /// @dev Fixed Base block after Aerodrome classic was live. Avoids tip reorgs and
+    ///      public RPCs that drop the latest block hash.
+    uint256 constant FORK_BLOCK = 40_000_000;
 
     bool internal forked;
 
@@ -33,11 +39,7 @@ contract AerodromeForkTest is Test {
     receive() external payable {}
 
     function setUp() public {
-        try vm.createSelectFork(vm.envOr("BASE_RPC_URL", string("https://mainnet.base.org"))) {
-            forked = block.chainid == 8453;
-        } catch {
-            forked = false;
-        }
+        forked = _selectPinnedBaseFork();
         if (!forked) return;
 
         token = new TruceToken();
@@ -47,11 +49,7 @@ contract AerodromeForkTest is Test {
         controller = new AntiPvPController(address(token), address(staking), address(pol), address(this));
         staking.bindNotifier(address(controller));
 
-        adapter = new AerodromeClassicAdapter(
-            0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43,
-            0x420DD381b31aEf6683db6B902084cB0FFECe40Da,
-            0x4200000000000000000000000000000000000006
-        );
+        adapter = new AerodromeClassicAdapter(AERO_ROUTER, AERO_FACTORY, BASE_WETH);
         locker = new LaunchLpLocker(address(adapter));
         adapter.bindLocker(address(locker));
 
@@ -67,7 +65,7 @@ contract AerodromeForkTest is Test {
         controller.setExempt(address(founderLock), true);
         controller.setExempt(address(locker), true);
         controller.setExempt(address(adapter), true);
-        controller.setExempt(0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43, true);
+        controller.setExempt(AERO_ROUTER, true);
 
         vm.prank(liquidity);
         token.transfer(address(locker), 2_000_000 ether);
@@ -79,16 +77,10 @@ contract AerodromeForkTest is Test {
             vm.skip(true);
             return;
         }
-        assertEq(
-            IAerodromeRouter(0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43).defaultFactory(),
-            0x420DD381b31aEf6683db6B902084cB0FFECe40Da
-        );
-        assertEq(
-            IAerodromeRouter(0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43).weth(),
-            0x4200000000000000000000000000000000000006
-        );
-        address wethUsdc = IAerodromeFactory(0x420DD381b31aEf6683db6B902084cB0FFECe40Da).getPool(
-            0x4200000000000000000000000000000000000006, 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, false
+        assertEq(IAerodromeRouter(AERO_ROUTER).defaultFactory(), AERO_FACTORY);
+        assertEq(IAerodromeRouter(AERO_ROUTER).weth(), BASE_WETH);
+        address wethUsdc = IAerodromeFactory(AERO_FACTORY).getPool(
+            BASE_WETH, 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, false
         );
         assertTrue(wethUsdc != address(0));
     }
@@ -102,9 +94,7 @@ contract AerodromeForkTest is Test {
         (address pool, uint256 lpAmount, uint256 unlockAt) = locker.graduate(address(token));
         assertTrue(pool != address(0));
         assertEq(
-            IAerodromeFactory(0x420DD381b31aEf6683db6B902084cB0FFECe40Da).getPool(
-                address(token), 0x4200000000000000000000000000000000000006, false
-            ),
+            IAerodromeFactory(AERO_FACTORY).getPool(address(token), BASE_WETH, false),
             pool
         );
         assertGt(lpAmount, 0);
@@ -129,15 +119,15 @@ contract AerodromeForkTest is Test {
 
         IAerodromeRouter.Route[] memory buyRoute = new IAerodromeRouter.Route[](1);
         buyRoute[0] = IAerodromeRouter.Route({
-            from: 0x4200000000000000000000000000000000000006,
+            from: BASE_WETH,
             to: address(token),
             stable: false,
-            factory: 0x420DD381b31aEf6683db6B902084cB0FFECe40Da
+            factory: AERO_FACTORY
         });
 
         vm.deal(sniper, 1 ether);
         vm.prank(sniper);
-        IAerodromeRouter(0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43).swapExactETHForTokensSupportingFeeOnTransferTokens{
+        IAerodromeRouter(AERO_ROUTER).swapExactETHForTokensSupportingFeeOnTransferTokens{
             value: 0.2 ether
         }(1, buyRoute, sniper, block.timestamp);
 
@@ -150,14 +140,14 @@ contract AerodromeForkTest is Test {
         IAerodromeRouter.Route[] memory sellRoute = new IAerodromeRouter.Route[](1);
         sellRoute[0] = IAerodromeRouter.Route({
             from: address(token),
-            to: 0x4200000000000000000000000000000000000006,
+            to: BASE_WETH,
             stable: false,
-            factory: 0x420DD381b31aEf6683db6B902084cB0FFECe40Da
+            factory: AERO_FACTORY
         });
 
         vm.startPrank(sniper);
-        token.approve(0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43, bought);
-        IAerodromeRouter(0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43).swapExactTokensForETHSupportingFeeOnTransferTokens(
+        token.approve(AERO_ROUTER, bought);
+        IAerodromeRouter(AERO_ROUTER).swapExactTokensForETHSupportingFeeOnTransferTokens(
             bought, 0, sellRoute, sniper, block.timestamp
         );
         vm.stopPrank();
@@ -192,5 +182,18 @@ contract AerodromeForkTest is Test {
 
         assertEq(controller.totalPenaltiesCollected(), penaltiesBefore);
         assertGt(IERC20(pool).balanceOf(sniper), 0);
+    }
+
+    function _selectPinnedBaseFork() internal returns (bool) {
+        string memory rpc = vm.envOr("BASE_RPC_URL", string("https://mainnet.base.org"));
+        for (uint256 i = 0; i < 3; i++) {
+            try vm.createSelectFork(rpc, FORK_BLOCK) returns (uint256) {
+                if (block.chainid != 8453) return false;
+                try IAerodromeRouter(AERO_ROUTER).weth() returns (address weth) {
+                    if (weth == BASE_WETH) return true;
+                } catch {}
+            } catch {}
+        }
+        return false;
     }
 }
