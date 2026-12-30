@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
-import { DISCORD_URL, FOUNDER, SITE_HOST, SITE_URL } from "@/lib/protocol";
+import { BLUESKY_URL, DISCORD_URL, FOUNDER, SITE_HOST, SITE_URL, X_URL } from "@/lib/protocol";
 
 const NAV = [
   { href: "/#testnet", label: "Testnet" },
@@ -32,6 +32,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
               Discord
             </a>
+            <a href={X_URL} target="_blank" rel="noopener noreferrer">
+              X
+            </a>
+            <a href={BLUESKY_URL} target="_blank" rel="noopener noreferrer">
+              Bluesky
+            </a>
             <a href={SITE_URL}>{SITE_HOST}</a>
           </nav>
         </div>
@@ -51,6 +57,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <a href="/faq/">FAQ</a>
             <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
               Discord
+            </a>
+            <a href={X_URL} target="_blank" rel="noopener noreferrer">
+              X
+            </a>
+            <a href={BLUESKY_URL} target="_blank" rel="noopener noreferrer">
+              Bluesky
             </a>
           </p>
           <p>

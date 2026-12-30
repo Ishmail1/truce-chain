@@ -1,5 +1,8 @@
 export const FOUNDER = "0xeC51eEd323B0424505201Fb8Ac35dD9294E586F6";
 export const DISCORD_URL = "https://discord.gg/JRpGhKEEu2";
+export const X_URL = "https://x.com/Trucechain";
+export const X_HANDLE = "@Trucechain";
+export const BLUESKY_URL = "https://bsky.app/profile/trucechain.bsky.social";
 export const SITE_URL = "https://truce.live";
 export const SITE_HOST = "truce.live";
 export const CHAIN_ID = 77701;

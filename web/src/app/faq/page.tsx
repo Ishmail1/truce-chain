@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SiteShell } from "@/components/SiteShell";
-import { DISCORD_URL, FOUNDER, SITE_URL } from "@/lib/protocol";
+import { BLUESKY_URL, DISCORD_URL, FOUNDER, SITE_URL, X_URL } from "@/lib/protocol";
 
 export const metadata: Metadata = {
   title: "FAQ — Truce ($TRUCE)",
@@ -72,6 +72,14 @@ export default function FaqPage() {
               <a href={SITE_URL}>{SITE_URL}</a>. Community discussion is on{" "}
               <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
                 Discord
+              </a>
+              ,{" "}
+              <a href={X_URL} target="_blank" rel="noopener noreferrer">
+                X
+              </a>
+              , and{" "}
+              <a href={BLUESKY_URL} target="_blank" rel="noopener noreferrer">
+                Bluesky
               </a>
               .
             </p>

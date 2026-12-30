@@ -7,8 +7,11 @@ import { SiteShell } from "@/components/SiteShell";
 import {
   ALLOCATIONS,
   CHAIN_ID,
+  BLUESKY_URL,
   DISCORD_URL,
   FOUNDER,
+  X_HANDLE,
+  X_URL,
   SITE_HOST,
   SITE_URL,
   TESTNET,
@@ -641,12 +644,18 @@ function Litepaper() {
           <h3>Community</h3>
           <p className="muted">
             The official site is{" "}
-            <a href={SITE_URL}>{SITE_URL}</a>. The official Truce Discord is live. X / Twitter stays
-            open for launch. Docs are on this page.
+            <a href={SITE_URL}>{SITE_URL}</a>. Community channels are Discord, X {X_HANDLE}, and
+            Bluesky. Docs are on this page.
           </p>
-          <p style={{ marginTop: 14 }}>
+          <p style={{ marginTop: 14, display: "flex", gap: 10, flexWrap: "wrap" }}>
             <a className="btn" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
               Open Discord
+            </a>
+            <a className="btn secondary" href={X_URL} target="_blank" rel="noopener noreferrer">
+              Follow {X_HANDLE}
+            </a>
+            <a className="btn secondary" href={BLUESKY_URL} target="_blank" rel="noopener noreferrer">
+              Follow on Bluesky
             </a>
           </p>
           <p className="mono" style={{ marginTop: 12 }}>
@@ -655,6 +664,16 @@ function Litepaper() {
           <p className="mono" style={{ marginTop: 12 }}>
             <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
               {DISCORD_URL}
+            </a>
+          </p>
+          <p className="mono" style={{ marginTop: 12 }}>
+            <a href={X_URL} target="_blank" rel="noopener noreferrer">
+              {X_URL}
+            </a>
+          </p>
+          <p className="mono" style={{ marginTop: 12 }}>
+            <a href={BLUESKY_URL} target="_blank" rel="noopener noreferrer">
+              {BLUESKY_URL}
             </a>
           </p>
         </div>
