@@ -163,6 +163,8 @@ export function TestnetApp() {
         )}
         {tab === "claim" && <Claim account={account} />}
 
+        <TestnetBadge account={account} refreshKey={refreshKey} />
+
         <p className="dapp-status">{status}</p>
         <p className="dapp-muted">
           Not audited. Testnet contracts can change or be redeployed. This is not financial advice.
@@ -513,6 +515,41 @@ function Stake({
       </div>
     </section>
   );
+}
+
+function TestnetBadge({ account, refreshKey }: { account: Address | null; refreshKey: number }) {
+  const [badge, setBadge] = useState("");
+
+  useEffect(() => {
+    if (!account) {
+      setBadge("");
+      return;
+    }
+    let cancelled = false;
+    loadAuctions(account)
+      .then((rows) => {
+        if (cancelled) return;
+        const deposited = rows.some((row) => row.deposit > 0n);
+        const claimed = rows.some((row) => row.claimed);
+        if (deposited || claimed) {
+          const parts = [];
+          if (deposited) parts.push("deposited");
+          if (claimed) parts.push("claimed");
+          setBadge(`You've used the testnet: ${parts.join(" and ")} in a testnet auction.`);
+        } else {
+          setBadge("No testnet auction deposit or claim found for this wallet yet.");
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setBadge("Could not check testnet auction activity.");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [account, refreshKey]);
+
+  if (!badge) return null;
+  return <p className="dapp-pill">{badge}</p>;
 }
 
 function Claim({ account }: { account: Address | null }) {

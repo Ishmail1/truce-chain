@@ -33,7 +33,9 @@ Deploy commands for Base Sepolia and local Anvil are in `DEPLOY.md`. Verified Ba
 
 ## Web
 
-The public site is https://truce.live.
+The public site is https://truce.live. The Base Sepolia testnet app is https://truce.live/app/. The airdrop list is https://truce.live/airdrop/.
+
+Build Merkle proofs from a CSV with `node scripts/build-merkle.mjs claims.csv proofs.json`. Export testnet auction participants with `node scripts/export-testnet-participants.mjs`. The Merkle airdrop contract is in the repo and is not deployed.
 
 ```bash
 cd web

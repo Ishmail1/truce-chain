@@ -39,6 +39,6 @@ Mock pool: [`0x55a9E95AEbB8e83ad4367B57C20317bd126e7d7a`](https://base-sepolia.b
 
 The buy transferred 1,000 TRUCE and charged no exit fee. The sell, about 2 seconds later, paid the 25% penalty: 250 of 1,000 TRUCE, split 175 to conviction staking and 75 to protocol-owned liquidity. The seller received 750 TRUCE into the pool.
 
-`FairLaunchFactory` has not been used for a testnet auction yet. That run needs more test ETH.
+A later testnet auction was created at [`0x9320A031aef7CEf2058E0d9B2F728A1E8DB9e79f`](https://base-sepolia.blockscout.com/address/0x9320A031aef7CEf2058E0d9B2F728A1E8DB9e79f). The testnet app at https://truce.live/app/ reads factory auctions live. The Merkle airdrop contract is not deployed.
 
 Deploy commands remain in [`DEPLOY.md`](DEPLOY.md).
