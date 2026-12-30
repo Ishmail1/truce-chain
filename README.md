@@ -1,5 +1,13 @@
 # Truce ($TRUCE)
 
+**End the PvP Trench.** Fair launches where everyone in a batch pays one price.
+
+![Status](https://img.shields.io/badge/status-pre--launch-8B5CF6) [![Tests](https://github.com/Ishmail1/truce-chain/actions/workflows/test.yml/badge.svg)](https://github.com/Ishmail1/truce-chain/actions/workflows/test.yml) ![Audit](https://img.shields.io/badge/audit-not%20yet%20audited-9098B0) [![License: MIT](https://img.shields.io/badge/license-MIT-8B5CF6)](LICENSE) [![Discord](https://img.shields.io/badge/Discord-join-8B5CF6)](https://discord.gg/JRpGhKEEu2)
+
+> Pre-launch. No token is live or for sale. Not financial advice.
+
+[Website](https://truce.live) · [Deploy guide](DEPLOY.md) · [Post-quantum roadmap](chain/post-quantum.md)
+
 Anti-PvP EVM protocol and public site. Fixed supply of 1,000,000,000 TRUCE. Early dumps into AMM pools pay a decaying exit fee that goes only to conviction stakers and protocol-owned liquidity. Fair launches clear at one price and pay a transparent 1.5% protocol fee, capped at 2%.
 
 Founder allocation: 150,000,000 TRUCE locked to `0xeC51eEd323B0424505201Fb8Ac35dD9294E586F6` with a 180-day cliff and 730-day linear vest. No private keys are stored in this repository.
