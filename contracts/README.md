@@ -8,3 +8,5 @@ Solidity 0.8.24. Run `forge test` from this directory.
 - `FairLaunchAuction.sol` — batch clearing, 150 bps fee, 200 bps immutable cap
 - `ConvictionStaking.sol` — time-weighted conviction rewards
 - `ProtocolTreasury.sol` — launchpad fees only
+- `LaunchLpLocker.sol` — seeds the pool at graduation and locks LP tokens
+- `AerodromeClassicAdapter.sol` — Aerodrome classic volatile pool adapter for Base

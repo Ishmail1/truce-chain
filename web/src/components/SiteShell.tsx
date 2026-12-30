@@ -40,7 +40,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <div className="wrap">
           <Logo compact />
           <p>
-            Protocol demo for Truce ($TRUCE). Not an offer to sell tokens. Not financial advice.
+            Pre-launch protocol demo for Truce ($TRUCE). No token is live or for sale. Not financial advice.
             Official site <a href={SITE_URL}>{SITE_URL}</a>. Founder vault beneficiary{" "}
             <span className="mono">{FOUNDER}</span>.
           </p>

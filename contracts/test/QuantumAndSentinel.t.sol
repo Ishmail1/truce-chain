@@ -9,6 +9,7 @@ import {TruceToken} from "../src/TruceToken.sol";
 import {FairLaunchFactory, FairLaunchAuction} from "../src/FairLaunchAuction.sol";
 import {ProtocolTreasury} from "../src/ProtocolTreasury.sol";
 import {LaunchLpLocker} from "../src/LaunchLpLocker.sol";
+import {MockDexAdapter} from "../src/mocks/MockDexAdapter.sol";
 import {MockERC20} from "../src/mocks/MockERC20.sol";
 import {AntiPvPController} from "../src/AntiPvPController.sol";
 import {ConvictionStaking} from "../src/ConvictionStaking.sol";
@@ -121,7 +122,7 @@ contract QuantumAndSentinelTest is Test {
     function test_AuditIsImmutableAndGatesLaunch() public {
         MockERC20 sale = new MockERC20("Launch", "LNCH", 1_000 ether, address(this));
         ProtocolTreasury treasury = new ProtocolTreasury(FOUNDER);
-        LaunchLpLocker locker = new LaunchLpLocker();
+        LaunchLpLocker locker = _locker();
         FairLaunchFactory factory = new FairLaunchFactory(address(treasury), address(locker), address(sentinel));
         sentinel.bindFactory(address(factory));
 
@@ -178,7 +179,7 @@ contract QuantumAndSentinelTest is Test {
             address(sale),
             address(new ProtocolTreasury(FOUNDER)),
             address(this),
-            address(new LaunchLpLocker()),
+            address(_locker()),
             150,
             500 ether,
             300 ether,
@@ -193,7 +194,7 @@ contract QuantumAndSentinelTest is Test {
         // Direct auctions are not registered, so a cluster deposit cannot be grief-counted
         // until the factory registers the auction. Register through a factory binding.
         ProtocolTreasury treasury = new ProtocolTreasury(FOUNDER);
-        LaunchLpLocker locker = new LaunchLpLocker();
+        LaunchLpLocker locker = _locker();
         FairLaunchFactory factory = new FairLaunchFactory(address(treasury), address(locker), address(sentinel));
         sentinel.bindFactory(address(factory));
         sentinel.recordAudit(address(sale), keccak256("code"), keccak256("audit"), 8, false, false, false);
@@ -279,5 +280,11 @@ contract QuantumAndSentinelTest is Test {
 
         assertEq(controller.totalPenaltiesCollected(), 150 ether);
         assertEq(controller.totalRoutedToStaking() + controller.totalRoutedToLiquidity(), 150 ether);
+    }
+
+    function _locker() internal returns (LaunchLpLocker locker) {
+        MockDexAdapter adapter = new MockDexAdapter();
+        locker = new LaunchLpLocker(address(adapter));
+        adapter.bindLocker(address(locker));
     }
 }

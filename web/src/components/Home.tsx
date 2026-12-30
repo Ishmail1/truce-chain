@@ -448,7 +448,7 @@ function Launchpad() {
             {phase === "lock" && (
               <>
                 <h3>LP lock and creator vest</h3>
-                <p>70% of net quote plus LP tokens lock with no withdraw path.</p>
+                <p>Settlement seeds a volatile pool with 70% of net quote plus LP inventory, then locks the LP tokens. The locker has no withdraw path.</p>
                 <p>Creator proceeds and creator tokens vest. Nothing unlocks at settlement.</p>
               </>
             )}

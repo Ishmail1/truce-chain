@@ -32,6 +32,7 @@ contract TruceToken is ERC20 {
     bool private _feeTransfer;
     address private _forcedRecipient;
     uint256 private _forcedAcquisition;
+    uint256 private _updateLock;
 
     error AlreadyDistributed();
     error NotDistributor();
@@ -42,6 +43,7 @@ contract TruceToken is ERC20 {
     error NotProtocol();
     error TradingRestricted();
     error DistributionIncomplete();
+    error ReentrantUpdate();
 
     event Distributed(
         address community,
@@ -126,6 +128,7 @@ contract TruceToken is ERC20 {
     /// @notice Protocol contracts return tokens while preserving a recorded acquisition time.
     function protocolTransfer(address to, uint256 amount, uint256 acquisitionTime) external {
         if (!isProtocol[msg.sender]) revert NotProtocol();
+        if (to == address(0)) revert ZeroAddress();
         _forcedRecipient = to;
         _forcedAcquisition = acquisitionTime == 0 ? block.timestamp : acquisitionTime;
         _transfer(msg.sender, to, amount);
@@ -134,9 +137,21 @@ contract TruceToken is ERC20 {
     }
 
     function _update(address from, address to, uint256 value) internal override {
+        // Nested token moves during fee settlement skip a second fee and reuse the lock.
+        if (_feeTransfer || _updateLock == 1) {
+            uint256 nestedFromBefore = from == address(0) ? 0 : balanceOf(from);
+            uint256 nestedToBefore = to == address(0) ? 0 : balanceOf(to);
+            super._update(from, to, value);
+            if (!_feeTransfer) {
+                _recordAcquisition(from, to, value, nestedFromBefore, nestedToBefore);
+            }
+            return;
+        }
+
+        _updateLock = 1;
+
         if (
-            controllerBound && from != address(0) && to != address(0) && !_feeTransfer
-                && _forcedRecipient == address(0)
+            controllerBound && from != address(0) && to != address(0) && _forcedRecipient == address(0)
         ) {
             uint256 fee = IAntiPvPController(controller).enforceTransfer(from, to, value);
             if (fee > 0) {
@@ -153,9 +168,8 @@ contract TruceToken is ERC20 {
         uint256 toBalanceBefore = to == address(0) ? 0 : balanceOf(to);
 
         super._update(from, to, value);
-
-        if (_feeTransfer) return;
         _recordAcquisition(from, to, value, fromBalanceBefore, toBalanceBefore);
+        _updateLock = 0;
     }
 
     function _recordAcquisition(

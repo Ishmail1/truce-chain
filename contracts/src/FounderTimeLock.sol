@@ -94,7 +94,8 @@ contract FounderTimeLock {
         uint256 nonce = quantumNonce;
         quantumNonce = nonce + 1;
         bytes32 actionHash = keccak256(abi.encode(address(this), BENEFICIARY, nonce, bytes32("release")));
-        quantumGuard.authorize(BENEFICIARY, publicKey, signature, actionHash);
+        bool authorized = quantumGuard.authorize(BENEFICIARY, publicKey, signature, actionHash);
+        if (!authorized) revert GuardNotBound();
         _release();
     }
 

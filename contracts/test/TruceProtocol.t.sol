@@ -12,6 +12,7 @@ import {FairLaunchAuction, FairLaunchFactory} from "../src/FairLaunchAuction.sol
 import {LaunchLpLocker} from "../src/LaunchLpLocker.sol";
 import {MockERC20} from "../src/mocks/MockERC20.sol";
 import {MockAmmPool} from "../src/mocks/MockAmmPool.sol";
+import {MockDexAdapter, MockVolatilePool} from "../src/mocks/MockDexAdapter.sol";
 
 contract TruceProtocolTest is Test {
     address constant FOUNDER = 0xeC51eEd323B0424505201Fb8Ac35dD9294E586F6;
@@ -23,6 +24,7 @@ contract TruceProtocolTest is Test {
     ProtocolTreasury treasury;
     AntiPvPController controller;
     LaunchLpLocker lpLocker;
+    MockDexAdapter dexAdapter;
     FairLaunchFactory factory;
     MockAmmPool pool;
 
@@ -45,7 +47,9 @@ contract TruceProtocolTest is Test {
         treasury = new ProtocolTreasury(FOUNDER);
         controller = new AntiPvPController(address(token), address(staking), address(pol), address(this));
         staking.bindNotifier(address(controller));
-        lpLocker = new LaunchLpLocker();
+        dexAdapter = new MockDexAdapter();
+        lpLocker = new LaunchLpLocker(address(dexAdapter));
+        dexAdapter.bindLocker(address(lpLocker));
         factory = new FairLaunchFactory(address(treasury), address(lpLocker), address(0));
         pool = new MockAmmPool(address(token));
 
@@ -385,8 +389,11 @@ contract TruceProtocolTest is Test {
         assertEq(address(treasury).balance, treasuryBefore + fee);
         assertEq(auction.lpQuoteLocked(), lpQuote);
         assertEq(auction.creatorProceeds(), creatorNet);
-        assertEq(address(lpLocker).balance, lpQuote);
         assertEq(address(auction).balance, creatorNet);
+        (,,,,,,, bool graduated) = lpLocker.graduations(address(auction.saleToken()));
+        assertTrue(graduated);
+        assertGt(lpLocker.lockedLp(address(auction.saleToken())), 0);
+        assertEq(address(lpLocker).balance, 0);
         assertEq(fee + lpQuote + creatorNet, 10 ether);
         assertEq(treasury.totalNativeReceived(), fee);
     }
@@ -415,7 +422,11 @@ contract TruceProtocolTest is Test {
         assertEq(sale.balanceOf(bob), 300_000 ether);
         // Same price: tokens per ETH match.
         assertEq(sale.balanceOf(alice) / 4, sale.balanceOf(bob) / 6);
-        assertEq(sale.balanceOf(address(lpLocker)), 300_000 ether);
+        address poolAddr = dexAdapter.poolFor(address(sale));
+        assertTrue(poolAddr != address(0));
+        assertEq(sale.balanceOf(poolAddr), 300_000 ether);
+        assertEq(sale.balanceOf(address(lpLocker)), 0);
+        assertGt(lpLocker.lockedLp(address(sale)), 0);
     }
 
     function test_FeeCapIsImmutableAndEnforced() public {

@@ -5,6 +5,7 @@ import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import {ProtocolTreasury} from "./ProtocolTreasury.sol";
 import {AISentinelRegistry} from "./AISentinelRegistry.sol";
+import {ILaunchLpLocker} from "./interfaces/ILaunchLpLocker.sol";
 
 /// @title FairLaunchAuction
 /// @notice Batch-clearing launchpad. Every depositor clears at one uniform price.
@@ -120,7 +121,8 @@ contract FairLaunchAuction is ReentrancyGuard {
         if (funded) revert AlreadyFunded();
         funded = true;
         uint256 total = saleAmount + lpTokenAmount + creatorTokenAmount;
-        _pull(creator, total);
+        bool pulled = saleToken.transferFrom(creator, address(this), total);
+        if (!pulled) revert TransferFailed();
         emit Funded(saleAmount, lpTokenAmount, creatorTokenAmount);
     }
 
@@ -174,6 +176,9 @@ contract FairLaunchAuction is ReentrancyGuard {
             (bool lpOk,) = lpLocker.call{value: lpQuote}("");
             if (!lpOk) revert TransferFailed();
         }
+
+        (address pool, uint256 lpAmount, uint256 unlockAt) = ILaunchLpLocker(lpLocker).graduate(address(saleToken));
+        if (pool == address(0) || lpAmount == 0 || unlockAt == 0) revert TransferFailed();
 
         emit Settled(totalRaised, fee, lpQuote, creatorNet, clearingPriceWad());
     }
@@ -259,11 +264,6 @@ contract FairLaunchAuction is ReentrancyGuard {
         return (deposits[account] * saleAmount) / totalRaised;
     }
 
-    function _pull(address from, uint256 amount) private {
-        bool ok = saleToken.transferFrom(from, address(this), amount);
-        if (!ok) revert TransferFailed();
-    }
-
     function _pushToken(address to, uint256 amount) private {
         bool ok = saleToken.transfer(to, amount);
         if (!ok) revert TransferFailed();
@@ -281,7 +281,7 @@ contract FairLaunchAuction is ReentrancyGuard {
 
 /// @title FairLaunchFactory
 /// @notice Deploys auctions at the default 150 bps fee. The factory cannot set a fee above the cap.
-contract FairLaunchFactory {
+contract FairLaunchFactory is ReentrancyGuard {
     uint256 public constant DEFAULT_PROTOCOL_FEE_BPS = 150;
     uint256 public constant MAX_PROTOCOL_FEE_BPS = 200;
 
@@ -316,7 +316,7 @@ contract FairLaunchFactory {
         uint256 creatorTokenAmount,
         uint256 depositStart,
         uint256 depositEnd
-    ) external returns (address auction) {
+    ) external nonReentrant returns (address auction) {
         if (address(sentinel) != address(0)) {
             sentinel.requireLaunchAllowed(saleToken);
         }

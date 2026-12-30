@@ -6,9 +6,9 @@
 
 > Pre-launch. No token is live or for sale. Not financial advice.
 
-[Website](https://truce.live) · [Deploy guide](DEPLOY.md) · [Post-quantum roadmap](chain/post-quantum.md)
+[Website](https://truce.live) · [Deploy guide](DEPLOY.md) · [Mainnet checklist](MAINNET_CHECKLIST.md) · [Post-quantum roadmap](chain/post-quantum.md)
 
-Anti-PvP EVM protocol and public site. Fixed supply of 1,000,000,000 TRUCE. Early dumps into AMM pools pay a decaying exit fee that goes only to conviction stakers and protocol-owned liquidity. Fair launches clear at one price and pay a transparent 1.5% protocol fee, capped at 2%.
+Anti-PvP EVM protocol and public site. Fixed supply of 1,000,000,000 TRUCE. Early dumps into AMM pools pay a decaying exit fee that goes only to conviction stakers and protocol-owned liquidity. Fair launches clear at one price and pay a transparent 1.5% protocol fee, capped at 2%. Settlement seeds a volatile pool and locks the LP tokens. The first DEX target is Aerodrome classic on Base.
 
 Founder allocation: 150,000,000 TRUCE locked to `0xeC51eEd323B0424505201Fb8Ac35dD9294E586F6` with a 180-day cliff and 730-day linear vest. No private keys are stored in this repository.
 

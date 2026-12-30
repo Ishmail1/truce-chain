@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is Truce?",
-    a: "Truce ($TRUCE) is an anti-PvP launch protocol. Fair launches clear at one price, liquidity locks, and early sells into a pool pay a decaying penalty.",
+    a: "Truce ($TRUCE) is an anti-PvP launch protocol. Fair launches clear at one price, graduation seeds a pool and locks LP tokens, and early sells into a registered pool pay a decaying penalty. The project is pre-launch. No token is live or for sale.",
   },
   {
     q: "How does the penalty work?",
@@ -29,6 +29,10 @@ const FAQS = [
   {
     q: "Is Truce quantum resistant?",
     a: "QuantumGuard is live as a hash-based secondary guard using keccak256 Winternitz commitments. Chain ID 77701 is planned to add ERC-4337 post-quantum accounts and a NIST ML-DSA precompile at 0x0100. That precompile is a roadmap item.",
+  },
+  {
+    q: "Which DEX does Truce use?",
+    a: "The first DEX target is Aerodrome classic volatile pools on Base. Uniswap v3 is not used because concentrated-liquidity accounting does not support the fee-on-transfer exit penalty. Wallet sells into the registered pool still pay the penalty. Liquidity adds and removes go through the adapter so those transfers are not treated as sells.",
   },
   {
     q: "How is AI used?",

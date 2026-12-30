@@ -98,10 +98,10 @@ contract ConvictionStaking is ReentrancyGuard {
                 (p.amount * p.acquisitionTime + amount * acquired) / (p.amount + amount);
         }
 
+        _pull(msg.sender, amount);
+
         p.amount += amount;
         totalStaked += amount;
-
-        _pull(msg.sender, amount);
         _syncWeight(msg.sender);
 
         emit Staked(msg.sender, amount, p.weight);

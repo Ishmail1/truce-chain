@@ -16,6 +16,7 @@ contract MockAmmPool {
     }
 
     function sell(address from, uint256 amount) external {
+        require(from == msg.sender, "seller");
         require(token.transferFrom(from, address(this), amount), "sell");
     }
 }
