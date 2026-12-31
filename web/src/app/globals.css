@@ -357,6 +357,76 @@ pre {
   gap: 12px 18px;
 }
 
+.support-build {
+  padding: 40px 0 48px;
+  scroll-margin-top: 96px;
+}
+
+.support-card {
+  max-width: 640px;
+}
+
+.support-card h2 {
+  font-size: clamp(22px, 3vw, 28px);
+  margin: 0 0 10px;
+}
+
+.support-card p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.support-address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 12px;
+}
+
+.support-address code {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0b0d16;
+  color: #dbe4ff;
+}
+
+.support-address button {
+  flex: 0 0 auto;
+}
+
+.support-address button:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.support-network {
+  color: #dbeafe;
+  font-size: 14px;
+}
+
+.support-card .support-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .page-main {
   padding: 48px 0 24px;
 }
@@ -441,5 +511,21 @@ pre {
 
   #testnet .mono {
     word-break: break-all;
+  }
+
+  .support-build {
+    scroll-margin-top: 200px;
+  }
+
+  .support-address {
+    align-items: stretch;
+  }
+
+  .support-address button {
+    width: 100%;
+  }
+
+  .support-address code {
+    font-size: 11px;
   }
 }
