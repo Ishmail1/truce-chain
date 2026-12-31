@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { LogoMark } from "@/components/Logo";
 import { QuantumPanel, SentinelPanel } from "@/components/GuardPanels";
 import { SiteShell } from "@/components/SiteShell";
+import { SupportBuild } from "@/components/SupportBuild";
 import {
   ALLOCATIONS,
   CHAIN_ID,
@@ -78,6 +79,7 @@ export function Home({ contracts }: { contracts: Contracts }) {
         <QuantumPanel />
         <SentinelPanel />
         <Litepaper />
+        <SupportBuild />
       </main>
     </SiteShell>
   );
