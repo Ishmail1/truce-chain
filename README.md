@@ -75,3 +75,11 @@ Launchpad fee: 1.5% of settled auction proceeds to the protocol treasury, immuta
 - `QuantumGuard.sol` verifies keccak256 Winternitz one-time commitments. `FounderTimeLock` can bind it as a secondary release path. Funds still go only to the founder wallet.
 - Chain 77701 roadmap: ERC-4337 post-quantum account abstraction and NIST ML-DSA (CRYSTALS-Dilithium) verification at precompile `0x0100`. See `chain/post-quantum.md`.
 - `AISentinelRegistry.sol` stores immutable launch audit scores, flags sybil clusters, and can adjust the launch window only within hard caps. It cannot move user funds.
+
+## Support the build
+
+Truce is built independently and in the open. If you'd like to support development, deployment, independent review and infrastructure, see https://truce.live/#support.
+
+Donations (ETH on Base only): `0xeC51eEd323B0424505201Fb8Ac35dD9294E586F6`
+
+Donations are gifts, not investments. Donors receive no tokens, allocation, rewards, rights or returns. No token is for sale, and this is not financial advice.
